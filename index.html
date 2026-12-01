@@ -59,6 +59,7 @@
             position: relative;
             z-index: 10;
             background: linear-gradient(to bottom, rgba(5,5,16,0.8) 0%, rgba(5,5,16,0) 100%);
+            padding-bottom: 40px;
         }
 
         .hero h1 {
@@ -88,7 +89,40 @@
             100% {background-position: 200% 50%;}
         }
 
-        /* --- GAME GRID SECTION --- */
+        /* --- SEARCH BAR STYLES --- */
+        .search-container {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        #gameSearch {
+            width: 100%;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            border-radius: 30px;
+            outline: none;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        #gameSearch:focus {
+            border-color: #00f2ff;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        #gameSearch::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* --- GAMES GRID SECTION --- */
         .games-section {
             padding: 50px 20px;
             max-width: 1400px;
@@ -178,6 +212,16 @@
             transform: scale(1.05);
         }
 
+        /* No Results Message */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 1.5rem;
+            color: #a0a0c0;
+            margin-top: 20px;
+            display: none; /* Hidden by default */
+        }
+
         /* Responsive adjustments */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
@@ -199,11 +243,16 @@
     <section class="hero">
         <h1>CLASSROOM ARCADE</h1>
         <p>SWIPE TO PLAY</p>
+        
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" id="gameSearch" placeholder="Search games...">
+        </div>
     </section>
 
     <!-- Games Section -->
     <section class="games-section">
-        <div class="game-grid">
+        <div class="game-grid" id="gameGrid">
             
             <!-- Row 1 -->
             <div class="game-card">
@@ -305,11 +354,40 @@
                 <a href="https://tron.game/" target="_blank">Play Now</a>
             </div>
 
+            <!-- NEW ROWS WITH FORTNITE AND FALLOUT FOR TESTING -->
+            <div class="game-card">
+                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Fortnite" alt="Fortnite">
+                <h3>Fortnite</h3>
+                <a href="https://www.fortnite.com/" target="_blank">Play Now</a>
+            </div>
+
+            <div class="game-card">
+                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Fallout" alt="Fallout">
+                <h3>Fallout</h3>
+                <a href="https://fallout.bethesda.net/" target="_blank">Play Now</a>
+            </div>
+
+            <div class="game-card">
+                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Soccer" alt="Soccer">
+                <h3>Soccer</h3>
+                <a href="https://www.soccer.com/" target="_blank">Play Now</a>
+            </div>
+
+            <div class="game-card">
+                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Football" alt="Football">
+                <h3>Football</h3>
+                <a href="https://www.nfl.com/" target="_blank">Play Now</a>
+            </div>
+
         </div>
+        
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults">No games found.</div>
     </section>
 
-    <!-- JavaScript for Scroll Animation -->
+    <!-- JavaScript for Scroll Animation and Search -->
     <script>
+        // Scroll Animation Observer
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -322,6 +400,36 @@
 
         document.querySelectorAll('.game-card').forEach(card => {
             observer.observe(card);
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('gameSearch');
+        const gameCards = document.querySelectorAll('.game-card');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            let visibleCount = 0;
+
+            gameCards.forEach(card => {
+                const gameTitle = card.querySelector('h3').textContent.toLowerCase();
+                
+                if (gameTitle.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    // Re-trigger animation if needed, or just show
+                    card.classList.add('visible');
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Show "No Results" message if nothing matches
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
         });
     </script>
 
