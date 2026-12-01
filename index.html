@@ -131,10 +131,15 @@
             z-index: 10;
         }
 
+        /* UPDATED GRID LOGIC */
         .game-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            /* This creates columns that are at least 220px wide, but no more than 1 fraction of the space */
+            /* This prevents stretching when there are few items */
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 25px;
+            /* Optional: Center the grid if there are very few items */
+            justify-content: center; 
         }
 
         /* --- GLASSMORPHISM CARD DESIGN --- */
