@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Classroom Arcade</title>
-    <!-- Import a modern, gaming-style font -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Import Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         /* --- RESET & BASICS --- */
         * {
@@ -15,42 +15,79 @@
         }
 
         body {
-            background-color: #050510; /* Deep space black/blue */
-            color: #ffffff;
-            font-family: 'Rajdhani', sans-serif;
+            background-color: #0C0E17; /* Deep Obsidian Canvas */
+            color: #F9FAFB; /* Stark White */
+            font-family: 'Inter', sans-serif;
             overflow-x: hidden;
             min-height: 100vh;
+            position: relative;
         }
 
-        /* --- GALAXY BACKGROUND ANIMATION --- */
-        .stars, .twinkling {
+        /* --- COSMIC BACKGROUND --- */
+        /* Slow-drifting radial color orbs */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: #1E2B58; /* Twilight Indigo */
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: #3D1A2B; /* Muted Plum */
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -10s;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Twinkling Stars */
+        .stars {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            display: block;
-        }
-
-        .stars {
-            background: #050510 url('https://www.script-tutorials.com/demos/360/images/stars.png') repeat top center;
-            z-index: -2;
-        }
-
-        .twinkling {
-            background: transparent url('https://www.script-tutorials.com/demos/360/images/twinkling.png') repeat top center;
+            pointer-events: none;
             z-index: -1;
-            animation: move-twink-back 200s linear infinite;
         }
 
-        @keyframes move-twink-back {
-            from {background-position:0 0;}
-            to {background-position:-10000px 5000px;}
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
         }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Generate random positions for stars via inline styles in JS or simple CSS classes */
+        .star:nth-child(odd) { animation-duration: 4s; }
+        .star:nth-child(even) { animation-duration: 2.5s; }
 
         /* --- HERO SECTION --- */
         .hero {
-            height: 60vh;
+            height: 50vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -58,178 +95,191 @@
             text-align: center;
             position: relative;
             z-index: 10;
-            background: linear-gradient(to bottom, rgba(5,5,16,0.8) 0%, rgba(5,5,16,0) 100%);
             padding-bottom: 40px;
         }
 
-        .hero h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 4rem;
-            font-weight: 900;
-            letter-spacing: 4px;
+        .brand-emblem {
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
             text-transform: uppercase;
             margin-bottom: 10px;
-            background: linear-gradient(90deg, #00f2ff, #bc13fe, #00f2ff);
-            background-size: 200% auto;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(90deg, #F9FAFB, #8B92A5);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: gradientMove 3s linear infinite;
-            text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Shooting Star Trail Effect on Title */
+        .brand-emblem::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+            transform: translateY(-50%) rotate(-15deg);
+            animation: shoot 3s infinite;
+        }
+
+        @keyframes shoot {
+            0% { opacity: 0; transform: translateY(-50%) translateX(0); }
+            50% { opacity: 1; transform: translateY(-50%) translateX(20px); }
+            100% { opacity: 0; transform: translateY(-50%) translateX(40px); }
         }
 
         .hero p {
-            font-size: 1.5rem;
-            color: #a0a0c0;
-            letter-spacing: 2px;
-            opacity: 0.8;
+            font-size: 1.1rem;
+            color: #8B92A5; /* Cool Slate */
+            letter-spacing: 1px;
+            margin-bottom: 30px;
         }
 
-        @keyframes gradientMove {
-            0% {background-position: 0% 50%;}
-            100% {background-position: 200% 50%;}
-        }
-
-        /* --- SEARCH BAR STYLES --- */
+        /* --- SEARCH BAR --- */
         .search-container {
-            margin-top: 20px;
             width: 100%;
-            max-width: 500px;
+            max-width: 400px;
             position: relative;
         }
 
         #gameSearch {
             width: 100%;
-            padding: 15px 25px;
-            font-size: 1.2rem;
-            font-family: 'Rajdhani', sans-serif;
-            font-weight: 500;
-            color: #fff;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            color: #F9FAFB;
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(0, 242, 255, 0.3);
-            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
             outline: none;
-            transition: all 0.3s;
-            backdrop-filter: blur(5px);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            backdrop-filter: blur(10px);
         }
 
         #gameSearch:focus {
-            border-color: #00f2ff;
-            box-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
-            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
         }
 
         #gameSearch::placeholder {
-            color: rgba(255, 255, 255, 0.5);
+            color: #8B92A5;
         }
 
-        /* --- GAMES GRID SECTION --- */
+        /* --- GAMES GRID --- */
         .games-section {
-            padding: 50px 20px;
-            max-width: 1400px;
+            padding: 20px 20px 100px 20px;
+            max-width: 1200px;
             margin: 0 auto;
             position: relative;
             z-index: 10;
         }
 
-        /* UPDATED GRID LOGIC */
         .game-grid {
             display: grid;
-            /* This creates columns that are at least 220px wide, but no more than 1 fraction of the space */
-            /* This prevents stretching when there are few items */
+            /* Fixed column width logic to prevent stretching */
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 25px;
-            /* Optional: Center the grid if there are very few items */
-            justify-content: center; 
+            justify-content: center;
         }
 
-        /* --- GLASSMORPHISM CARD DESIGN --- */
+        /* --- GLASSMORPHISM CARD --- */
         .game-card {
             background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
             padding: 20px;
             text-align: center;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             
-            /* Initial state for animation */
+            /* Smooth Transitions */
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            
+            /* Initial State for Animation */
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(20px);
         }
 
-        /* Class added by JS when element is in view */
         .game-card.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* Hover Effects for Dopamine */
+        /* Hover Effects */
         .game-card:hover {
-            transform: translateY(-10px) scale(1.05);
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(0, 242, 255, 0.6);
-            box-shadow: 
-                0 0 20px rgba(0, 242, 255, 0.3),
-                inset 0 0 10px rgba(0, 242, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Click Effect */
+        .game-card:active {
+            transform: scale(0.97);
         }
 
         .game-card img {
             width: 100%;
             height: 140px;
             object-fit: cover;
-            border-radius: 10px;
+            border-radius: 8px;
             margin-bottom: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: transform 0.3s;
         }
 
         .game-card:hover img {
-            transform: scale(1.05);
+            transform: scale(1.02);
         }
 
         .game-card h3 {
-            font-family: 'Orbitron', sans-serif;
             font-size: 1.1rem;
-            font-weight: 700;
+            font-weight: 600;
             margin-bottom: 15px;
-            color: #fff;
-            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+            color: #F9FAFB;
         }
 
         .game-card a {
             display: inline-block;
-            padding: 10px 25px;
-            background: linear-gradient(90deg, #00f2ff, #bc13fe);
-            color: #000;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #F9FAFB;
             text-decoration: none;
-            border-radius: 30px;
+            border-radius: 8px;
             font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+            font-weight: 600;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .game-card a:hover {
-            box-shadow: 0 0 20px rgba(188, 19, 254, 0.6);
-            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .game-card a:active {
+            transform: scale(0.97);
         }
 
         /* No Results Message */
         .no-results {
             grid-column: 1 / -1;
             text-align: center;
-            font-size: 1.5rem;
-            color: #a0a0c0;
+            font-size: 1.2rem;
+            color: #8B92A5;
             margin-top: 20px;
-            display: none; /* Hidden by default */
+            display: none;
         }
 
-        /* Responsive adjustments */
+        /* Responsive */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
+            .brand-emblem { font-size: 2rem; }
             .game-grid { grid-template-columns: repeat(2, 1fr); }
         }
         
@@ -240,13 +290,16 @@
 </head>
 <body>
 
-    <!-- Background Stars -->
-    <div class="stars"></div>
-    <div class="twinkling"></div>
+    <!-- Cosmic Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- Twinkling Stars Container -->
+    <div class="stars" id="starContainer"></div>
 
     <!-- Top Section -->
     <section class="hero">
-        <h1>CLASSROOM ARCADE</h1>
+        <h1 class="brand-emblem">CLASSROOM ARCADE</h1>
         <p>SWIPE TO PLAY</p>
         
         <!-- Search Bar -->
@@ -261,125 +314,125 @@
             
             <!-- Row 1 -->
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=2048" alt="2048">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=2048" alt="2048">
                 <h3>2048</h3>
                 <a href="https://play2048.co/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Agar.io" alt="Agar.io">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Agar.io" alt="Agar.io">
                 <h3>Agar.io</h3>
                 <a href="https://www.miniclip.com/games/agar-io/en/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Tetris" alt="Tetris">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=Tetris" alt="Tetris">
                 <h3>Tetris</h3>
                 <a href="https://tetris.com/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Minecraft" alt="Minecraft">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Minecraft" alt="Minecraft">
                 <h3>Minecraft Classic</h3>
                 <a href="https://classic.minecraft.net/" target="_blank">Play Now</a>
             </div>
 
             <!-- Row 2 -->
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Crossy+Road" alt="Crossy Road">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=Crossy+Road" alt="Crossy Road">
                 <h3>Crossy Road</h3>
                 <a href="https://crossyroad.click/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Subway+Surfers" alt="Subway Surfers">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Subway+Surfers" alt="Subway Surfers">
                 <h3>Subway Surfers</h3>
                 <a href="https://www.subwaysurfers.com/play" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Flappy+Bird" alt="Flappy Bird">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=Flappy+Bird" alt="Flappy Bird">
                 <h3>Flappy Bird</h3>
                 <a href="https://flappybird.io/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Snake" alt="Snake">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Snake" alt="Snake">
                 <h3>Snake</h3>
                 <a href="https://playsnake.org/" target="_blank">Play Now</a>
             </div>
 
             <!-- Row 3 -->
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Chess" alt="Chess">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=Chess" alt="Chess">
                 <h3>Chess</h3>
                 <a href="https://www.chess.com/play/chess" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Checkers" alt="Checkers">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Checkers" alt="Checkers">
                 <h3>Checkers</h3>
                 <a href="https://www.playcheckers.com/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Solitaire" alt="Solitaire">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=Solitaire" alt="Solitaire">
                 <h3>Solitaire</h3>
                 <a href="https://www.solitairegame.com/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Minesweeper" alt="Minesweeper">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Minesweeper" alt="Minesweeper">
                 <h3>Minesweeper</h3>
                 <a href="https://minesweeper.online/" target="_blank">Play Now</a>
             </div>
 
             <!-- Row 4 -->
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Pac-Man" alt="Pac-Man">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=Pac-Man" alt="Pac-Man">
                 <h3>Pac-Man</h3>
                 <a href="https://www.pacman.live/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Space+Invaders" alt="Space Invaders">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Space+Invaders" alt="Space Invaders">
                 <h3>Space Invaders</h3>
                 <a href="https://spaceinvaders.game/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Breakout" alt="Breakout">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=Breakout" alt="Breakout">
                 <h3>Breakout</h3>
                 <a href="https://breakout.game/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Tron" alt="Tron">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Tron" alt="Tron">
                 <h3>Tron</h3>
                 <a href="https://tron.game/" target="_blank">Play Now</a>
             </div>
 
             <!-- NEW ROWS WITH FORTNITE AND FALLOUT FOR TESTING -->
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Fortnite" alt="Fortnite">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=Fortnite" alt="Fortnite">
                 <h3>Fortnite</h3>
                 <a href="https://www.fortnite.com/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Fallout" alt="Fallout">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Fallout" alt="Fallout">
                 <h3>Fallout</h3>
                 <a href="https://fallout.bethesda.net/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Soccer" alt="Soccer">
+                <img src="https://via.placeholder.com/300x150/1E2B58/FFFFFF?text=Soccer" alt="Soccer">
                 <h3>Soccer</h3>
                 <a href="https://www.soccer.com/" target="_blank">Play Now</a>
             </div>
 
             <div class="game-card">
-                <img src="https://via.placeholder.com/300x150/000000/FFFFFF?text=Football" alt="Football">
+                <img src="https://via.placeholder.com/300x150/3D1A2B/FFFFFF?text=Football" alt="Football">
                 <h3>Football</h3>
                 <a href="https://www.nfl.com/" target="_blank">Play Now</a>
             </div>
@@ -390,8 +443,19 @@
         <div class="no-results" id="noResults">No games found.</div>
     </section>
 
-    <!-- JavaScript for Scroll Animation and Search -->
+    <!-- JavaScript for Scroll Animation, Stars, and Search -->
     <script>
+        // Generate Random Stars
+        const starContainer = document.getElementById('starContainer');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starContainer.appendChild(star);
+        }
+
         // Scroll Animation Observer
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -421,7 +485,6 @@
                 
                 if (gameTitle.includes(searchTerm)) {
                     card.style.display = 'block';
-                    // Re-trigger animation if needed, or just show
                     card.classList.add('visible');
                     visibleCount++;
                 } else {
