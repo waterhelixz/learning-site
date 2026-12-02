@@ -1,12 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lunar Arcade | Space-Themed Game Hub</title>
     <title>Lunar Space | Gaming Hub</title>
     <style>
         /* --- CSS VARIABLES & RESET --- */
         :root {
-@@ -14,6 +14,7 @@
+            --bg-color: #0b0d17;
+            --card-bg: rgba(20, 24, 40, 0.6);
+            --card-border: rgba(100, 149, 237, 0.3);
+            --text-main: #e0e6ed;
             --text-muted: #a0aab5;
             --accent-glow: #6495ed;
             --accent-hover: #4169e1;
@@ -14,7 +18,15 @@
             --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-@@ -29,6 +30,7 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
             font-family: var(--font-main);
             overflow-x: hidden;
             line-height: 1.6;
@@ -22,7 +34,25 @@
         }
 
         /* --- BACKGROUND EFFECTS --- */
-@@ -54,6 +56,76 @@
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            animation: starMove 100s linear infinite;
+        }
+
+        @keyframes starMove {
+            from { transform: translateY(0); }
             to { transform: translateY(-1000px); }
         }
 
@@ -99,7 +129,27 @@
         /* --- LAYOUT --- */
         .container {
             max-width: 1200px;
-@@ -81,6 +153,91 @@
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 0 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px var(--accent-glow);
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
             margin: 0 auto;
         }
 
@@ -191,16 +241,78 @@
         /* --- GRID SYSTEM --- */
         .game-grid {
             display: grid;
-@@ -90,7 +247,7 @@
+            grid-template-columns: repeat(5, 1fr); /* 5 per row */
+            gap: 1.5rem;
+            margin-top: 2rem;
             margin-bottom: 4rem;
         }
 
-        /* Responsive adjustments for smaller screens */
         /* Responsive adjustments */
         @media (max-width: 1024px) {
             .game-grid { grid-template-columns: repeat(4, 1fr); }
         }
-@@ -159,6 +316,11 @@
+        @media (max-width: 768px) {
+            .game-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .game-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 400px) {
+            .game-grid { grid-template-columns: repeat(1, 1fr); }
+        }
+
+        /* --- GAME CARDS --- */
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px; /* Rounded squares */
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 150px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(100, 149, 237, 0.2);
+            border-color: var(--accent-glow);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(100, 149, 237, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-category {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
             letter-spacing: 1px;
         }
 
@@ -212,7 +324,29 @@
         /* --- FOOTER --- */
         footer {
             border-top: 1px solid var(--card-border);
-@@ -188,6 +350,55 @@
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: var(--accent-glow);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--text-main);
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
             flex-wrap: wrap;
         }
 
@@ -268,15 +402,14 @@
         /* Smooth Scroll Behavior */
         html {
             scroll-behavior: smooth;
-@@ -199,90 +410,303 @@
+        }
+    </style>
+</head>
+<body>
+
     <!-- Background Stars -->
     <div class="stars"></div>
 
-    <div class="container">
-        <header>
-            <h1>LUNAR ARCADE</h1>
-            <p class="subtitle">A minimalistic collection of space-themed gaming experiences.</p>
-        </header>
     <!-- Consent Overlay (Blur + Accept Box) -->
     <div class="consent-overlay" id="consentOverlay">
         <div class="consent-box">
@@ -290,69 +423,6 @@
         </div>
     </div>
 
-        <!-- Game Grid -->
-        <div class="game-grid" id="gameGrid">
-            
-            <!-- Updated Games List -->
-            <a href="https://arkshocer.github.io/sm64/" target="_blank" class="game-card">
-                <div class="game-title">Super Mario 64</div>
-                <div class="game-category">Platformer</div>
-            </a>
-
-            <a href="https://skate.aaddpp.lol/" target="_blank" class="game-card">
-                <div class="game-title">Skate 3</div>
-                <div class="game-category">Sports</div>
-            </a>
-
-            <a href="https://shar-wasm.cjoseph.workers.dev/?skipmovie" target="_blank" class="game-card">
-                <div class="game-title">Simpsons Hit & Run</div>
-                <div class="game-category">Action</div>
-            </a>
-
-            <a href="https://dragracerv3.com/" target="_blank" class="game-card">
-                <div class="game-title">Drag Racer v3</div>
-                <div class="game-category">Racing</div>
-            </a>
-
-            <a href="https://quenq.com/apps/gta-3/" target="_blank" class="game-card">
-                <div class="game-title">GTA III</div>
-                <div class="game-category">Open World</div>
-            </a>
-
-            <a href="https://quenq.com/apps/vice-city/" target="_blank" class="game-card">
-                <div class="game-title">GTA Vice City</div>
-                <div class="game-category">Open World</div>
-            </a>
-
-            <a href="https://quenq.com/apps/san-andreas/" target="_blank" class="game-card">
-                <div class="game-title">GTA San Andreas</div>
-                <div class="game-category">Open World</div>
-            </a>
-
-            <a href="https://pes6.optijuegos.net/" target="_blank" class="game-card">
-                <div class="game-title">PES 6</div>
-                <div class="game-category">Sports</div>
-            </a>
-
-            <a href="https://q1.pieter.com/" target="_blank" class="game-card">
-                <div class="game-title">Quake</div>
-                <div class="game-category">FPS</div>
-            </a>
-
-            <a href="https://q2.pieter.com/" target="_blank" class="game-card">
-                <div class="game-title">Quake II</div>
-                <div class="game-category">FPS</div>
-            </a>
-
-            <a href="https://q3.pieter.com/" target="_blank" class="game-card">
-                <div class="game-title">Quake III</div>
-                <div class="game-category">FPS</div>
-            </a>
-
-            <a href="https://wasmarcade.com/gta-5" target="_blank" class="game-card">
-                <div class="game-title">GTA V</div>
-                <div class="game-category">Open World</div>
-            </a>
     <!-- Main Content (Hidden until consent) -->
     <div class="main-content">
         <div class="container">
@@ -366,7 +436,6 @@
                 <input type="text" id="searchInput" placeholder="Search games (e.g., GTA, Mario)...">
             </div>
 
-        </div>
             <!-- Filters Section -->
             <div class="filters-container">
                 <!-- School WiFi Filter -->
@@ -491,17 +560,7 @@
                     <div class="game-category">Open World</div>
                 </a>
 
-        <footer>
-            <p>&copy; 2026 Lunar Arcade. All rights reserved.</p>
-            <p>Designed for deep space gamers.</p>
-            
-            <div class="footer-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Contact Us</a>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSclxyvYG9MJBGC2dg_UsjXkZp0iSDl0X8Hu5wBYKw308uoZ_w/viewform?usp=dialog" target="_blank">Request a Game</a>
             </div>
-        </footer>
 
             <footer>
                 <p>&copy; 2026 Lunar Space. All rights reserved.</p>
