@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunar Arcade | Space-Themed Game Hub</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #0b0d17;
+            --card-bg: rgba(20, 24, 40, 0.6);
+            --card-border: rgba(100, 149, 237, 0.3);
+            --text-main: #e0e6ed;
+            --text-muted: #a0aab5;
+            --accent-glow: #6495ed;
+            --accent-hover: #4169e1;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            animation: starMove 100s linear infinite;
+        }
+
+        @keyframes starMove {
+            from { transform: translateY(0); }
+            to { transform: translateY(-1000px); }
+        }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 0 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px var(--accent-glow);
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- GRID SYSTEM --- */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* 5 per row */
+            gap: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 1024px) {
+            .game-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .game-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .game-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 400px) {
+            .game-grid { grid-template-columns: repeat(1, 1fr); }
+        }
+
+        /* --- GAME CARDS --- */
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px; /* Rounded squares */
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 150px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(100, 149, 237, 0.2);
+            border-color: var(--accent-glow);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(100, 149, 237, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-category {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: var(--accent-glow);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--text-main);
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Smooth Scroll Behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Stars -->
+    <div class="stars"></div>
+
+    <div class="container">
+        <header>
+            <h1>LUNAR ARCADE</h1>
+            <p class="subtitle">A minimalistic collection of space-themed gaming experiences.</p>
+        </header>
+
+        <!-- Game Grid -->
+        <div class="game-grid" id="gameGrid">
+            
+            <!-- Pre-added Games (14 Items) -->
+            <a href="https://www.spaceinvaders.com/" target="_blank" class="game-card">
+                <div class="game-title">Space Invaders</div>
+                <div class="game-category">Arcade</div>
+            </a>
+
+            <a href="https://www.moonlighting.com/" target="_blank" class="game-card">
+                <div class="game-title">Moon Light</div>
+                <div class="game-category">Puzzle</div>
+            </a>
+
+            <a href="https://www.starwars.com/games/" target="_blank" class="game-card">
+                <div class="game-title">Star Wars: Knights</div>
+                <div class="game-category">RPG</div>
+            </a>
+
+            <a href="https://www.galaxytraders.com/" target="_blank" class="game-card">
+                <div class="game-title">Galaxy Traders</div>
+                <div class="game-category">Simulation</div>
+            </a>
+
+            <a href="https://www.nebulaexplorer.com/" target="_blank" class="game-card">
+                <div class="game-title">Nebula Explorer</div>
+                <div class="game-category">Adventure</div>
+            </a>
+
+            <a href="https://www.orbitrace.com/" target="_blank" class="game-card">
+                <div class="game-title">Orbit Race</div>
+                <div class="game-category">Racing</div>
+            </a>
+
+            <a href="https://www.blackholeescape.com/" target="_blank" class="game-card">
+                <div class="game-title">Black Hole Escape</div>
+                <div class="game-category">Action</div>
+            </a>
+
+            <a href="https://www.satellitefix.com/" target="_blank" class="game-card">
+                <div class="game-title">Satellite Fix</div>
+                <div class="game-category">Strategy</div>
+            </a>
+
+            <a href="https://www.cosmicdefender.com/" target="_blank" class="game-card">
+                <div class="game-title">Cosmic Defender</div>
+                <div class="game-category">Shooter</div>
+            </a>
+
+            <a href="https://www.lunarlander.com/" target="_blank" class="game-card">
+                <div class="game-title">Lunar Lander</div>
+                <div class="game-category">Physics</div>
+            </a>
+
+            <a href="https://www.astroidbelt.com/" target="_blank" class="game-card">
+                <div class="game-title">Asteroid Belt</div>
+                <div class="game-category">Survival</div>
+            </a>
+
+            <a href="https://www.rocketlaunch.com/" target="_blank" class="game-card">
+                <div class="game-title">Rocket Launch</div>
+                <div class="game-category">Simulation</div>
+            </a>
+
+            <a href="https://www.galacticwar.com/" target="_blank" class="game-card">
+                <div class="game-title">Galactic War</div>
+                <div class="game-category">War</div>
+            </a>
+
+            <a href="https://www.moonbasealpha.com/" target="_blank" class="game-card">
+                <div class="game-title">Moon Base Alpha</div>
+                <div class="game-category">Management</div>
+            </a>
+
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Lunar Arcade. All rights reserved.</p>
+            <p>Designed for deep space gamers.</p>
+            
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSclxyvYG9MJBGC2dg_UsjXkZp0iSDl0X8Hu5wBYKw308uoZ_w/viewform?usp=dialog" target="_blank">Request a Game</a>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
